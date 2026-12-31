@@ -1,10 +1,11 @@
-# Status after Episode 01
+# Status after Episode 02
 
 ## Used in a finished video
 - All five characters, compared with Ash's two line-up sheets (`test-characters`, `test-library`).
-- `navy-room` plain and with the party dressing, `burst`, `board`.
-- Every graphic in `graphics/graphics.js`; transitions whip, zoom, wipe, flash.
+- `interview-room` and `evidence` (Episode 02), and `navy-room` plain and with the party dressing, `burst`, `board`.
+- Every graphic in `graphics/graphics.js` and `graphics/detective.js`; transitions whip, zoom, wipe, flash.
 - Word timing by speech recognition, corrected to measured voice onsets after each pause.
+- Magnifier, teacup, seated two-person scenes.
 - Synthesised score, an effects library, ducking, stems, caption export.
 
 ## Written but not used in a finished video

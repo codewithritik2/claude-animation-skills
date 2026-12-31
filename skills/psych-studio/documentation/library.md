@@ -50,3 +50,13 @@ whoosh, whip, soft_whoosh, pop, tick, click, ding, sparkle, thud, heartbeat, ris
 **Graphics** (`g.*`, all take `at` and most take `out`): header, heart(s), sparkle(s), burst, stars, rings, stopwatch `{label, turns, spin, done}`, question, numberCard, reticle, cross, check, strike, gaze (triangle), bubble `{segs}`, chatLines, dots, nameTag, tagPin, letters (a name that fades), badge, counter, bulb, ideaCard, bookmark, commentBar, tile, book, plus dim, edge and warm for light. Inks: green, blue, yellow, red, pink, orange, purple, gold, cream, navy.
 
 **Sounds** (`audio/sounds.py`): all synthesised, nothing sampled. `"music": {"file": "score"}` plays the original underscore, whose mood follows `EPISODE.music`: hook, main, tense, warm, break. `"stems": true` also writes voice, music and effects as separate WAVs.
+
+## Added in Episode 02
+
+**Clips** (`graphics/detective.js`): juggle `{rate}`, drum (fingers tapping a table), sip (needs a teacup held in that hand), whisper.
+
+**Sets**: `interview-room`: place actors at `y: SEAT_Y` so the table hides their legs; `envOpts: {onTable(c, S), clock: t => turns, wallClock: false}`. `evidence`: framed cork board in the navy room; pin cards in the shot's `back(c, S)`.
+
+**Graphics**: card / detail (story cards: frontDoor, backDoor, tv, bed, clock, car, unknown), polygraph `{stop, calm}`, stamp, panel + inset (an actor inside a picture frame), wave (voice line), string (red thread), arrow.
+
+**Prop**: magnifier. **Sounds**: scribble, stamp, rewind, tumble.
