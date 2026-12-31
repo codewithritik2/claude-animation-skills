@@ -48,6 +48,22 @@ def fit_script(script, heard, dur):
             for k in range(i2 - i1): starts[i1 + k] = t0 + (t1 - t0) * k / (i2 - i1)
     return [{"w": w, "s": s} for w, s in zip(script, starts)], hits
 
+def snap(words, a, sr=16000):
+    """Recognition is only accurate to about 0.08 s. Where the voice restarts after a silence, use the measured onset instead."""
+    h = sr // 100; n = len(a) // h; lv = 20 * np.log10(np.sqrt(np.mean(a[:n * h].reshape(n, h) ** 2, 1)) + 1e-9); quiet = lv < np.percentile(lv, 95) - 28; gaps, i = [], 0
+    while i < n:
+        j = i
+        while j < n and quiet[j]: j += 1
+        if j - i >= 7: gaps.append((i / 100, j / 100))
+        i = max(j, i + 1)
+    for g0, g1 in gaps:
+        k = next((q for q, w in enumerate(words) if w["s"] > g0 - .05), None)
+        if k is not None and abs(words[k]["s"] - g1) <= .24: words[k]["s"] = g1; words[k]["gap"] = g0
+    for w, nx in zip(words, words[1:]):
+        g = nx.pop("gap", None)
+        if g is not None: w["e"] = max(w["s"] + .08, g)
+    words[0].pop("gap", None); return gaps
+
 def main():
     ep = os.path.realpath(sys.argv[1]); ad = os.path.join(ep, "audio")
     src = sys.argv[2] if len(sys.argv) > 2 else next((p for p in sorted(glob.glob(os.path.join(ad, "voice.*"))) if p.lower().endswith((".mp3", ".wav", ".m4a", ".flac"))), None)
@@ -62,6 +78,9 @@ def main():
         if os.path.exists(sc):
             script = open(sc).read().split(); words, hits = fit_script(script, words, dur); how += f", {hits} of {len(script)} script words matched exactly"
             if hits < .8 * len(script): print("WARNING: fewer than 80% of the script words were heard. Check that script.txt is the text of this recording.")
+    if how != "ElevenLabs timestamps":
+        for g0, g1 in snap(words, a):
+            if g1 - g0 >= .3: print(f"  pause {g0:.2f} to {g1:.2f} s")
     for i, w in enumerate(words):
         nxt = words[i + 1]["s"] if i + 1 < len(words) else dur
         if "e" not in w:                                   # end = next word, or where the voice drops away

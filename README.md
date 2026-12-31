@@ -19,7 +19,7 @@ Type `/ps2 grandma outruns the cops` in Claude Code and get a finished vertical 
 | `/kurzgesagt` | Flat-vector space with glowing planets and label tags | `do all the planets fit between Earth and the Moon?` |
 | `/dan-koe` | Black-and-white line art: one dot grows into a tree | `one choice, then the next` |
 | `/stick-figure` | A stick-figure explainer with music and sound effects | `why did pirates wear eye patches?` |
-| `/psych-studio` | A character reel studio: Patrick, Mia and the Waiter, synced to your voiceover | `make the next episode from this script` |
+| `/psych-studio` | A character reel studio: Patrick, Mia, the Waiter, the Guard and the Suspect, synced to your voiceover | `make the next episode from this script` |
 | `/map-route` | A 3D city map with a route that draws itself | `home to the gym, 2.8 km` |
 | `/breakdown` | A phone that comes apart, every part labelled | `my phone, every part labelled` |
 | `/graph` | One line and one big number that counts up | `0 to 100K followers in 9 months` |

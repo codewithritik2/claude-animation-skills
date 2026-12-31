@@ -9,7 +9,9 @@ const REST = {
   shL: .16, elL: .1, wrL: 0, shR: .16, elR: .1, wrR: 0,   // arm angles in radians, positive = outward
   foreL: 1, foreR: 1,                                     // forearm length scale: below 1 = pointing at the viewer
   ikL: 0, ikLx: 0, ikLy: 0, ikLh: 0, ikR: 0, ikRx: 0, ikRy: 0, ikRh: 0,   // hand targets: x outward, y; ..h = 1 follows the head
+  ikLg: 0, ikRg: 0, ikLb: 0, ikRb: 0,                                       // ..b = 1: elbow points down instead of out. ..g = 1: the hand target is measured from the floor point, so two actors can touch
   fingerL: 0, fingerR: 0, thumbL: 0, thumbR: 0,           // 0..1 how far index finger / thumb are out
+  fingBL: 0, fingBR: 0, fingCL: 0, fingCR: 0,             // second and third finger, for counting
   footLx: 0, footLy: 0, footLr: 0, footRx: 0, footRy: 0, footRr: 0, stride: 0,
   eyeL: 1, eyeR: 1, squint: 0, eyeSize: 1, lookX: 0, lookY: 0,
   smile: .5, smirk: 0, open: 0, round: 0, mouthW: 1, blush: 0, sweat: 0,
@@ -31,8 +33,8 @@ function solveRig(C, p) {
     const w = p['ik' + k];
     if (w > .001) {
       const lx = s * p[`ik${k}x`], ly = p[`ik${k}y`], hq = rot(lx, ly, ha), cq = chest(lx, ly), h = p[`ik${k}h`];
-      const tx = lerp(cq[0], J.head[0] + hq[0], h), ty = lerp(cq[1], J.head[1] + hq[1], h);
-      const [a, b] = ik(s, S[0], S[1], tx, ty, B.upperArm, B.foreArm * p['fore' + k], -1); sh = lerp(sh, a, w); el = lerp(el, b, w);
+      const g = p[`ik${k}g`], tx = lerp(lerp(cq[0], J.head[0] + hq[0], h), lx - p.x, g), ty = lerp(lerp(cq[1], J.head[1] + hq[1], h), ly - p.y, g);
+      const [a, b] = ik(s, S[0], S[1], tx, ty, B.upperArm, B.foreArm * p['fore' + k], p[`ik${k}b`] > .5 ? 1 : -1); sh = lerp(sh, a, w); el = lerp(el, b, w);
     }
     const E = [S[0] + s * Math.sin(sh) * B.upperArm, S[1] + Math.cos(sh) * B.upperArm], b = sh + el;
     const fa = B.foreArm * p['fore' + k] * (1 + .2 * Math.pow(Math.max(0, -Math.cos(b)), 2) * (1 - w));   // the reference draws a raised forearm longer: a built-in stretch
@@ -76,8 +78,10 @@ function drawRig(ctx, C, p, o = {}) {
   part('torso', () => torso(() => D.torso(ctx, C, p)));
   if (D.clothing) part('clothing', () => torso(() => D.clothing(ctx, C, p)));
   if (D.accessories) part('accessories', () => torso(() => D.accessories(ctx, C, p)));
+  if (o.badge) part('accessories', () => torso(() => o.badge(ctx, p)));      // pinned to the chest, below the arms
   part('head', () => head(() => twoToneSplit(ctx, () => ellipse(ctx, 0, 0, B.headRx, B.headRy), K.skin, p.turn * B.headRx * .22)));
   if (!only || ['eyes', 'eyelids', 'mouth'].includes(only)) head(() => drawFace(ctx, C, p, only));
+  if (D.faceTop) part('mouth', () => head(() => D.faceTop(ctx, C, p)));
   if (D.hair) part('hair', () => head(() => D.hair(ctx, C, p)));
   for (const k of 'LR') if (inFront(k)) foreArm(k);
   function foreArm(k) {
@@ -100,7 +104,9 @@ function limbPath(c, a, b, r1, r2, flat) {
 // Hand frame: origin = wrist, +y points away from the forearm. Round palm; index finger and thumb slide out when a pose needs them.
 function drawHand(ctx, C, p, k, s) {
   const r = C.body.handR, f = clamp(p['finger' + k]), th = clamp(p['thumb' + k]), y = r * .85; ctx.fillStyle = C.colors.skin[s < 0 ? 0 : 1];
-  if (f > .02) { capsule(ctx, r * .3 * s, y, r * .34, r * .42 * s, y + r * (.7 + 1.42 * f), r * .3); ctx.fill(); }
+  const n2 = clamp(p['fingB' + k]), n3 = clamp(p['fingC' + k]), digit = (g, a) => { if (g > .02) { const L = r * (.7 + 1.5 * g); capsule(ctx, Math.sin(a) * r * .45 * s, y + r * .3, r * .32, Math.sin(a) * L * s, y + Math.cos(a) * L, r * .28); ctx.fill(); } };
+  digit(n2, lerp(0, -.26, n2)); digit(n3, lerp(0, -.72, n3));
+  if (f > .02) { const q = Math.max(n2, n3); capsule(ctx, r * .3 * s, y, r * .34, r * (.42 + q * .55) * s, y + r * (.7 + 1.42 * f), r * .3); ctx.fill(); }
   if (th > .02) { capsule(ctx, 0, y, r * .3, r * s * (.7 + .6 * th), y + r * .35 * th, r * .26); ctx.fill(); }
   circle(ctx, 0, y, r); ctx.fill();
 }
@@ -118,7 +124,7 @@ function drawFace(ctx, C, p, only) {
     if (o < .8 && want('eyelids')) line(ctx, x - r * 1.12, lid + 1, x + r * 1.12, lid + 1, K.eye, 7);
   }
   if (want('mouth')) drawMouth(ctx, C, p);
-  if (p.sweat > .01 && !only) { const y = F.eyeY - 50 + p.sweat * 44, x = F.eyeX * 2.1; ctx.globalAlpha = Math.min(1, p.sweat * 3); ctx.beginPath(); ctx.moveTo(x, y - 25); ctx.quadraticCurveTo(x + 20, y + 7, x, y + 13); ctx.quadraticCurveTo(x - 20, y + 7, x, y - 25); ctx.fillStyle = '#6ec6ee'; ctx.fill(); ctx.globalAlpha = 1; }
+  if (p.sweat > .01 && !only) { const y = F.eyeY - 62 + p.sweat * 96, x = F.eyeX * 2.25; ctx.globalAlpha = Math.min(1, p.sweat * 5); ctx.beginPath(); ctx.moveTo(x, y - 25); ctx.quadraticCurveTo(x + 20, y + 7, x, y + 13); ctx.quadraticCurveTo(x - 20, y + 7, x, y - 25); ctx.fillStyle = '#6ec6ee'; ctx.fill(); ctx.globalAlpha = 1; }
   ctx.restore();
 }
 // One continuous mouth: smile -1..1, open 0..1, round 0..1 (oo), smirk raises one corner. Every shape blends into every other.

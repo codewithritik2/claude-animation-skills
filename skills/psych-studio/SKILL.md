@@ -1,6 +1,6 @@
 ---
 name: psych-studio
-description: Produces a finished vertical Instagram Reel (1080x1920, 30 fps, 40 to 60 s) for the psychology channel from a script and an ElevenLabs voiceover, using the channel's own flat-vector cast (Patrick Jane, Mia, the Waiter), navy lamp room, word-synced captions and camera work. Use when the user runs /psych-studio, supplies a script or voiceover for the channel, or asks to add or change one of its characters, sets, props or animations.
+description: Produces a finished vertical Instagram Reel (1080x1920, 30 fps, length follows the voiceover) for the psychology channel from a script and an ElevenLabs voiceover, using the channel's own flat-vector cast (Patrick Jane, Mia, the Waiter, the Guard, the Suspect), navy lamp room and party, chapter graphics, word-synced captions and camera work. Use when the user runs /psych-studio, supplies a script or voiceover for the channel, or asks to add or change one of its characters, sets, props or animations.
 ---
 
 # /psych-studio
@@ -11,10 +11,11 @@ Everything is drawn in code from the shared library in this folder. An episode o
 |---|---|
 | `engine/` | maths, skeleton (`rig.js`), actor timeline, camera, compositor, player, renderer, `build.sh`, `bundle.js` |
 | `characters/` | one file per character, plus `_wardrobe.js` (skeleton measurements, garments) |
-| `animations/` | `clips.js`, the acting library |
+| `animations/` | `clips.js` and `clips-acting.js`, the acting library |
+| `graphics/` | `graphics.js`: headers, bubbles, stopwatch, eye-contact triangle, name tag, cards, call to action |
 | `environments/` `props/` `effects/` `transitions/` | sets, held objects and symbols, light and grain, cuts |
-| `captions/` `audio/` `fonts/` | caption style; `align.py`, `mix.py`, `lipsync.js`; Nunito Black Italic |
-| `episodes/` | `demo-001` plus three `test-*` episodes that check the library |
+| `captions/` `audio/` `fonts/` | caption style; `export.py` (srt, vtt); `align.py`, `mix.py`, `sounds.py` (effects and score), `lipsync.js`; Nunito Black Italic |
+| `episodes/` | `ep01-likeability` (the finished 68.7 s Reel: **use it as the pattern for a new episode**), `demo-001` and the `test-*` episodes that check the library |
 | `renders/` | finished files |
 | `documentation/` | `reference-analysis.md` (what the look is), `library.md` (every clip, camera move, option), `repository-analysis.md`, `status.md` (what is and isn't built) |
 
@@ -49,12 +50,16 @@ EPISODE({
 ```
 `speechTrack` uses episode time. In a later shot, shift it: `const T = speechTrack(WORDS.map(w => ({ ...w, s: w.s - start, e: w.e - start })), LEVELS.slice(Math.round(start * 30)))`.
 
+### One clock
+`EPISODE({ clock: 'episode', ... })` lets every time inside `setup`, `props`, `front` and `sfx` be an episode second read from the narration, so nothing has to be shifted per shot. Inside `front(c, S)` that time is `S.T`; `S.t` is the shot's own time, which `actor.anchors()` needs. `actor.speak(from, to)` moves the mouth to the narration between two times. `overlay(c, t)` draws above every cut (chapter headers). `sfx` and `music` are declared next to the shots and reach the mixer through `audio/cues.json`.
+
 ## House style
 - Flat shapes, no outlines on characters, one hard vertical split: left side lit, right side darker. No eyebrows, noses or lashes; acting comes from lids, gaze, mouth, head angle and arms.
 - Keep heads, faces and key graphics inside x 90 to 930, y 250 to 1500. Captions are placed there automatically.
 - Give each gesture a reason in the narration, one main action at a time. Overlap clips by 0.1 to 0.3 s so poses flow into each other. Keep something alive in every shot, but let the camera rest when the words need attention.
 - Clips are written for the right hand; `side: 'L'` mirrors them.
-- Captions: at most 3 words, one coloured key word per phrase.
+- Text that must line up with a face uses `actor.anchors(S.t)` and `project()`, never typed-in coordinates.
+- Captions: 2 to 4 words, one coloured key word per phrase.
 
 ## Extending the library
 - **Character:** new file in `characters/` with colours, body measurements and draw functions, then add it to `engine/manifest.js`. Measure from a reference image: floor at y = 0, Patrick's sheet is 1 px per unit. Compare side by side with the reference (`episodes/test-characters`).

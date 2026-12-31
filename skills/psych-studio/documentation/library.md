@@ -1,7 +1,7 @@
 # Library reference
 
 ## Actor
-`s.actor(name, {x, y, s, seed, breathe, sway, blink})`. Names: `patrick-jane` (CHAR-001), `mia` (CHAR-002), `waiter` (CHAR-003). `x, y` is the floor point in 1080 x 1920 space; default scale .705 matches the reference video.
+`s.actor(name, {x, y, s, seed, breathe, sway, blink})`. Names: `patrick-jane` (CHAR-001), `mia` (CHAR-002), `waiter` (CHAR-003), `guard` (CHR-004), `suspect` (CHR-005). `x, y` is the floor point in 1080 x 1920 space; default scale .705 matches the reference video.
 - `.play(clip, start, duration, {side, amt, tin, tout, over})`: `amt` strength, `tin`/`tout` seconds in and out, `over` overshoot.
 - `.talk(track)`, `.blinkAt(t, ...)`, `.hold('R', 'tray', from, until)`.
 - Always on: breathing, weight shift, natural blinking, and springs that make hair, watch chain and dress trail the body.
@@ -36,3 +36,17 @@ Head, hair, eyes, eyelids, mouth, neck, torso, upper arms, forearms, hands (inde
 
 ## Sounds
 whoosh, whip, soft_whoosh, pop, tick, click, ding, sparkle, thud, heartbeat, riser. `"bed"` is a synthesised placeholder underscore; replace it with a licensed track.
+
+## Added in Episode 01
+
+**Clips** (`clips-acting.js`): raiseTwo, raiseThree, stern, closeEyes, stare, recoil, worry, relax, warmSmile, curious, chuckle `{pulses}`, chatter, exasperated, sad, approve, balance, trace (eyes walk the triangle), place `{x, y}` (hand to a point), handshake `{x, y}` (both actors, same start and point, one with `side: 'L'`).
+
+**Actor**: `speak(from, to)`, `pin(draw, at)` (badge on the chest, e.g. `mia.pin(g.tagPin(), t)`), `anchors(t)` gives eyeL, eyeR, mouth, head, handL, handR, chest in scene coordinates.
+
+**Sets**: `navy-room` with `envOpts: {party: true}` or `party: t => 0..1`; `burst` with `BURSTS.blue | burgundy | amber | cream`; `board` (navy, for cards).
+
+**Transitions**: wipe `{color, color2, x, y}`, zoom `{x, y}`, flash `{rgb}`, passed as `trOpts`.
+
+**Graphics** (`g.*`, all take `at` and most take `out`): header, heart(s), sparkle(s), burst, stars, rings, stopwatch `{label, turns, spin, done}`, question, numberCard, reticle, cross, check, strike, gaze (triangle), bubble `{segs}`, chatLines, dots, nameTag, tagPin, letters (a name that fades), badge, counter, bulb, ideaCard, bookmark, commentBar, tile, book, plus dim, edge and warm for light. Inks: green, blue, yellow, red, pink, orange, purple, gold, cream, navy.
+
+**Sounds** (`audio/sounds.py`): all synthesised, nothing sampled. `"music": {"file": "score"}` plays the original underscore, whose mood follows `EPISODE.music`: hook, main, tense, warm, break. `"stems": true` also writes voice, music and effects as separate WAVs.

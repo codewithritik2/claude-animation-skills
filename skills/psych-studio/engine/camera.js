@@ -1,8 +1,8 @@
 // camera.js: camera moves and depth. A camera state is {x, y, z, r}: focus point in the actor plane, zoom, roll.
 // Layers have a depth `par`: 1 = actor plane, below 1 = further away (moves less), above 1 = closer (moves more).
 class CameraRig {
-  constructor(base = { x: 540, y: 960, z: 1 }) { this.base = { r: 0, ...base }; this.moves = []; this.shakes = []; this.breath = 1; }
-  add(at, dur, to, e = Ease.inOut) { this.moves.push({ at, dur: Math.max(1e-4, dur), to, e }); this.moves.sort((a, b) => a.at - b.at); return this; }
+  constructor(base = { x: 540, y: 960, z: 1 }) { this.base = { r: 0, ...base }; this.moves = []; this.shakes = []; this.breath = 1; this.t0 = 0; }
+  add(at, dur, to, e = Ease.inOut) { at -= this.t0; this.moves.push({ at, dur: Math.max(1e-4, dur), to, e }); this.moves.sort((a, b) => a.at - b.at); return this; }
   // --- named moves
   pushIn(at, dur, o = {}) { return this.add(at, dur, { z: 1.2, ...o }, o.ease || Ease.sine); }
   pullBack(at, dur, o = {}) { return this.add(at, dur, { x: 540, y: 960, z: 1, ...o }, o.ease || Ease.inOut); }
@@ -11,8 +11,8 @@ class CameraRig {
   reaction(at, actor, o = {}) { return this.closeUp(at, actor, { dur: 1e-4, z: 2.1, ...o }).add(at + .02, o.hold || 1.2, { z: (o.z || 2.1) * 1.06 }, Ease.linear); }
   whipTo(at, to, dur = .3) { return this.add(at, dur, to, Ease.inOut); }        // motion blur comes from the real camera speed
   cutTo(at, to) { return this.add(at, 0, to, Ease.linear); }
-  shake(at, amp = 14, dur = .45) { this.shakes.push({ at, amp, dur }); return this; }
-  track(actor, k = .8, from = 0, to = 1e9) { this.tracking = { actor, k, from, to }; return this; }
+  shake(at, amp = 14, dur = .45) { this.shakes.push({ at: at - this.t0, amp, dur }); return this; }
+  track(actor, k = .8, from = 0, to = 1e9) { this.tracking = { actor, k, from: from - this.t0, to: to - this.t0 }; return this; }
   handheld(k) { this.breath = k; return this; }
 
   at(t) {

@@ -4,3 +4,6 @@ renders/*.html
 renders/stills/
 episodes/*/audio/
 episodes/test-voice-sync/words.js
+episodes/ep*/words.js
+episodes/ep*/captions/
+episodes/ep*/timeline.json

@@ -1,8 +1,8 @@
 // compositor.js: episode -> frame. Draw order: background, floor, shadows, actors, light, foreground, grade, captions.
 let EP = null;
 class Shot {
-  constructor(d) { Object.assign(this, { tr: 'cut', envOpts: {} }, d); this.camera = new CameraRig(d.cameraBase); this.actors = []; this.env = need(ENVIRONMENTS, d.env, 'environment'); d.setup && d.setup(this); }
-  actor(name, o) { const a = new Actor(name, { y: this.env.floorY || 1500, ...o }); this.actors.push(a); return a; }
+  constructor(d) { Object.assign(this, { tr: 'cut', envOpts: {} }, d); this.camera = new CameraRig(d.cameraBase); this.t0 = this.camera.t0 = EP.clock === 'episode' ? this.start : 0; this.actors = []; this.env = need(ENVIRONMENTS, d.env, 'environment'); d.setup && d.setup(this); }
+  actor(name, o) { const a = new Actor(name, { y: this.env.floorY || 1500, t0: this.t0, ...o }); this.actors.push(a); return a; }
 }
 function EPISODE(d) { EP = d; }
 function startEpisode() {
@@ -18,7 +18,7 @@ function initCanvas(canvas) {
 }
 function reset(c) { c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.filter = 'none'; }
 function drawShot(ctx, s, t) {                            // t = episode time; everything inside a shot runs on shot time
-  const lt = t - s.start, cam = s.camera.at(lt), S = { cam, t: lt, o: s.envOpts, shot: s };
+  const lt = t - s.start, cam = s.camera.at(lt), S = { cam, t: lt, T: t, o: s.envOpts, shot: s };
   reset(ctx); ctx.fillStyle = '#0a0f20'; ctx.fillRect(0, 0, W, H);
   s.env.back(ctx, S); s.back && s.back(ctx, S);
   if (!s.env.plain) atDepth(ctx, cam, 1, () => s.actors.forEach(a => a.shadow(ctx, lt)));
@@ -43,9 +43,10 @@ function renderFrame(f) {
   for (const k of [i, i - 1]) {
     const a = EP.shots[k], b = EP.shots[k + 1]; if (!a || !b || a.tr === 'cut') continue;
     const T = need(TRANSITIONS, a.tr, 'transition'), u = (t - a.end) / T.dur + .5; if (u < 0 || u > 1) continue;
-    const other = k === i ? b : a; if (T.needsBoth) { const live = _buf; drawShot(_pctx, other, t); T.draw(_out, k === i ? live : _prev, k === i ? _prev : live, u); } else T.draw(_out, _buf, null, u);
+    const other = k === i ? b : a; if (T.needsBoth) { const live = _buf; drawShot(_pctx, other, t); T.draw(_out, k === i ? live : _prev, k === i ? _prev : live, u, a.trOpts || {}); } else T.draw(_out, _buf, null, u, a.trOpts || {});
   }
-  if (!s.env.plain) grade(_out, f); if (EP.phrases.length) drawCaptions(_out, EP.phrases, t, EP.captions || {});
+  if (!s.env.plain) grade(_out, f); if (EP.overlay) { _out.save(); reset(_out); EP.overlay(_out, t); _out.restore(); }
+  if (EP.phrases.length) drawCaptions(_out, EP.phrases, t, EP.captions || {});
   if (window.SHOW_SAFE) drawSafeZones(_out);
 }
 function drawSafeZones(c) { c.save(); reset(c); c.fillStyle = 'rgba(255,60,90,.22)'; c.fillRect(0, 0, W, SAFE.top); c.fillRect(0, SAFE.bottom, W, H - SAFE.bottom); c.fillRect(SAFE.right, SAFE.top, W - SAFE.right, SAFE.bottom - SAFE.top); c.restore(); }

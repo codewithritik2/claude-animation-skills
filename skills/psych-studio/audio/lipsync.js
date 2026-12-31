@@ -10,6 +10,7 @@ function speechTrack(words, levels = null, from = -1e9, to = 1e9) {
   return { keys, levels, offset: 0 };
 }
 function applySpeech(p, tr, t) {
+  t += tr.offset || 0;
   let o = 0, r = 0, sum = 0; for (const [k, a, b] of tr.keys) { const d = t + .03 - k; if (d < -.12) break; if (d > .12) continue; const w = Math.pow(Math.cos(d / .12 * Math.PI / 2), 2); o += a * w; r += b * w; sum += w; }
   if (!sum) return; o /= Math.max(1, sum); r /= Math.max(1, sum);
   if (tr.levels) { const f = clamp(Math.round(t * FPS), 0, tr.levels.length - 1), l = tr.levels[f]; o *= clamp(.25 + l * 1.15, 0, 1.15); p.nod += l * .12; p.headY -= l * 2.5; }

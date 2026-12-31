@@ -1,15 +1,19 @@
 // props.js: things characters hold (hand frame: origin = wrist, level with the floor) and symbols for frames and cards.
 const PROP = (n, d) => { PROPS[n] = typeof d === 'function' ? { draw: d } : d; };
 const palm = (A, r = 34) => [A.s * Math.sin(A.a) * r * .85, Math.cos(A.a) * r * .85];        // centre of the round hand
-PROP('tray', { draw(c, A) {                                // measured from the line-up sheet
+PROP('tray', { draw(c, A, p) {                                // measured from the line-up sheet
   const [x, y] = palm(A, 37); c.translate(x + 3, y - 45);
-  for (const [gx, col] of [[-48, '#fcc419'], [45, '#d5484f']]) { poly(c, [[gx - 24, -122], [gx + 24, -122], [gx + 17, -12], [gx - 17, -12]]); c.fillStyle = '#f3f3f3'; c.fill(); poly(c, [[gx - 20, -94], [gx + 20, -94], [gx + 15, -14], [gx - 15, -14]]); c.fillStyle = col; c.fill(); }
+  const tip = clamp((p ? p.chainSway : 0) / 45, -1, 1) * 9;                          // the drinks lag behind the tray
+  for (const [gx, col] of [[-48, '#fcc419'], [45, '#d5484f']]) { poly(c, [[gx - 24, -122], [gx + 24, -122], [gx + 17, -12], [gx - 17, -12]]); c.fillStyle = '#f3f3f3'; c.fill(); poly(c, [[gx - 20, -94 - tip], [gx + 20, -94 + tip], [gx + 15, -14], [gx - 15, -14]]); c.fillStyle = col; c.fill(); }
   twoToneSplit(c, () => ellipse(c, 0, 0, 163, 19), ['#dbd9d9', '#c8c8c7'], 0); ellipse(c, 0, -5, 150, 11); c.fillStyle = 'rgba(255,255,255,.35)'; c.fill();
 } });
 PROP('teacup', { draw(c, A, p) {                           // the cup and saucer from the reference video
   const [x, y] = palm(A); c.translate(x, y - 34); poly(c, [[-92, -10], [92, -10], [70, 8], [-70, 8]]); c.fillStyle = '#e9e7ea'; c.fill();
   for (const [a, b] of [[-96, -84], [-48, -36]]) { c.fillStyle = '#e3e1e4'; c.fillRect(56, a, 26, b - a); } c.fillRect(72, -96, 11, 60);
   twoToneSplit(c, () => poly(c, [[-66, -132], [66, -132], [50, -10], [-50, -10]]), ['#f4f3f4', '#d9d7da'], 0); c.fillStyle = '#6b3d20'; c.fillRect(-64, -132, 128, 14);
+  if (p.time != null) for (const [x0, ph] of [[-22, 0], [18, 1.9]]) {                  // steam: two ribbons that rise, bend and thin out
+    for (let i = 0; i < 15; i++) { const q = i / 15, r = q + 1 / 15, X = v => x0 + Math.sin(v * 7 - p.time * 3.1 + ph) * (6 + v * 20) - v * p.chainSway * .5, Y = v => -140 - v * 175; line(c, X(q), Y(q), X(r), Y(r), `rgba(240,244,250,${.5 * Math.sin(Math.PI * Math.min(1, q * 1.05 + .08))})`, 11 - q * 5); }
+  }
 } });
 PROP('card', { draw(c, A) { const [x, y] = palm(A); c.translate(x, y - 74); rrect(c, -44, -62, 88, 124, 10); c.fillStyle = '#f6f1e4'; c.fill(); c.scale(.32, .32); SYMBOLS.triangle(c, '#4fd06d'); } });
 
@@ -27,3 +31,4 @@ function framedSymbol(c, f) {                              // {x, y, w, h | r, s
   c.beginPath(); f.r ? c.arc(0, 0, f.r - t / 2, 0, TAU) : c.roundRect(-f.w / 2 + t / 2, -f.h / 2 + t / 2, f.w - t, f.h - t, 5); c.strokeStyle = '#b5843a'; c.lineWidth = t; c.stroke();
   const k = (f.scale || .5) * (f.r ? f.r / 100 : Math.min(f.w, f.h) / 200); c.scale(k, k); need(SYMBOLS, f.symbol, 'symbol')(c, f.ink); c.restore();
 }
+SYMBOLS.tag = (c, k) => { rrect(c, -84, -56, 168, 112, 18); stroke(c, k, 14); c.fillStyle = k; c.fillRect(-84, -56, 168, 38); line(c, -44, 20, 44, 20, k, 16); };   // name tag

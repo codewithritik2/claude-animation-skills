@@ -1,19 +1,18 @@
-# Status after Phase 1
+# Status after Episode 01
 
-## Built and rendered
-- Rig, actor timeline, 28 clips; 24 of them checked as stills on all three characters (`test-animations`).
-- Patrick Jane, Mia, the Waiter, compared with the reference sheets (`test-characters`).
-- `navy-room`; props tray and teacup; whip transition.
-- Camera push-in, punch and pull-back in rendered video.
-- Captions, word timing, lip-sync and mix on the first 5.2 s of the reference narration (`test-voice-sync`).
-- MP4 export to spec and a single-file HTML preview.
+## Used in a finished video
+- All five characters, compared with Ash's two line-up sheets (`test-characters`, `test-library`).
+- `navy-room` plain and with the party dressing, `burst`, `board`.
+- Every graphic in `graphics/graphics.js`; transitions whip, zoom, wipe, flash.
+- Word timing by speech recognition, corrected to measured voice onsets after each pause.
+- Synthesised score, an effects library, ducking, stems, caption export.
 
-## Written but not yet used in a rendered video
-- Camera: closeUp, reaction, whipTo, track, shake. Transitions: fade, punch, foreground, iris. Props: card. Foreground plant. The enter and exit clips.
-- ElevenLabs timestamp import (no such file was available). A supplied music file with ducking.
+## Written but not used in a finished video
+- Camera closeUp, reaction, whipTo, track. Transitions fade, punch, foreground, iris. Props: card. Foreground plant.
+- ElevenLabs timestamp import (`audio/voice.timestamps.json`): no such file was available yet.
 
-## Not built yet
-- Environments: party, spotlight stage, sunburst and educational backgrounds.
-- Motion graphics: bubbles, countdown, chapter headers, arrows, eye-contact diagram, hearts, question marks, name tags, highlight circles, icons, end screen.
-- The guard and the green-jumper man from the reference video.
-- Three-finger wave pose seen in the reference video.
+## Limits
+- Word starts inside a continuous phrase are accurate to about 0.08 s; after a pause they are measured to 0.01 s.
+- The characters face the viewer. They turn their heads, but there is no side or back view.
+- The mix was checked by measurement and by transcribing it again, not by listening.
+- A 69 s episode takes about 7 minutes to render on 4 cores.

@@ -12,6 +12,7 @@ PY="${PYTHON:-$KIT/.venv/bin/python}"; [ -x "$PY" ] || PY=python3
 mkdir -p "$WORK" "$DIR/audio"
 if compgen -G "$DIR/audio/voice.*" >/dev/null && { [ ! -f "$DIR/words.js" ] || [ "${ALIGN:-0}" = 1 ]; }; then echo "== word timings"; "$PY" "$ROOT/audio/align.py" "$DIR"; fi
 N=$(node "$ROOT/engine/render.js" "$EP" total); DUR=$(awk "BEGIN{print $N/30}"); echo "== $EP: $N frames, $DUR s"
+node "$ROOT/engine/render.js" "$EP" cues > "$DIR/audio/cues.json"; "$PY" "$ROOT/captions/export.py" "$DIR"
 echo "== sound"; "$PY" "$ROOT/audio/mix.py" "$DIR" "$DUR"
 if [ "${AUDIO_ONLY:-0}" != 1 ] || [ ! -f "$WORK/list.txt" ]; then
   echo "== picture ($WORKERS workers)"; pids=(); list=""
