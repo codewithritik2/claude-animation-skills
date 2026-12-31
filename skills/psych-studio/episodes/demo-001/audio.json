@@ -1,0 +1,10 @@
+{
+  "music": { "file": "bed", "db": -30 },
+  "sfx": [
+    { "name": "soft_whoosh", "at": 1.32, "db": -24, "pan": 0.15 },
+    { "name": "ding", "at": 1.62, "db": -25, "pan": 0.15 },
+    { "name": "soft_whoosh", "at": 2.74, "db": -28 },
+    { "name": "soft_whoosh", "at": 3.44, "db": -30, "pan": -0.15 }
+  ],
+  "lufs": -18
+}

@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Studio player</title><meta name="claude:search" content="Animation preview player: plays a vertical 2D cartoon scene drawn in code, with play and pause, a frame slider and an overlay of the Instagram Reels safe zones."><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>@font-face{font-family:Studio;font-style:italic;font-weight:900;src:url(../fonts/Nunito-900-italic.woff2)}
+html,body{margin:0;height:100%;background:#0b111b;color:#dfe5ee;font:14px system-ui,sans-serif}body{display:flex;flex-direction:column;align-items:center}
+canvas{flex:1;min-height:0;max-width:100%;object-fit:contain}#bar{display:flex;gap:12px;align-items:center;width:min(620px,94vw);padding:10px 0}#seek{flex:1;accent-color:#e3982f}
+button{background:#1d2a3d;color:inherit;border:1px solid #33455f;border-radius:6px;padding:7px 14px;font:inherit;cursor:pointer}#time{font-variant-numeric:tabular-nums;min-width:86px;text-align:right}</style></head><body>
+<canvas id="c" aria-label="Animation preview"></canvas><div id="bar"><button id="play">Play</button><input id="seek" type="range" min="0" value="0" aria-label="Frame"><button id="safe">Safe zones</button><span id="time"></span></div>
+<script src="manifest.js"></script><script src="player.js"></script></body></html>

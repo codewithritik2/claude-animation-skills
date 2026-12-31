@@ -1,0 +1,6 @@
+renders/work/
+renders/*.mp4
+renders/*.html
+renders/stills/
+episodes/*/audio/
+episodes/test-voice-sync/words.js
