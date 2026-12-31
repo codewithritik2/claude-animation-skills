@@ -7,7 +7,7 @@ CHARACTER('waiter', {
   },
   body: { headRx: 230, headRy: 208, headUp: 258, neckR: 46, shoulder: 176, hip: 80, stance: 78, thighR: 77, kneeR: 69, ankleR: 62, ankle: 66, thigh: 199, shin: 193, handR: 37, wristR: 32 },
   face: { eyeX: 78, eyeY: 59, eyeR: 20, mouthY: 129, mouthW: 55, mouthLine: 13 },
-  rest: { smile: .8, shL: .1, elL: .04, shR: .1, elR: .04 },
+  rest: { smile: 1.15, shL: .1, elL: .04, shR: .1, elR: .04 },
   draw: {
     hair(c, C, p) {
       const B = C.body, t = p.turn * 26, K = C.colors;
