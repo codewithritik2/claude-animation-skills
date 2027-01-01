@@ -1,0 +1,3 @@
+// node tools/stills.mjs page.html out.png WxH t1,t2,...  -> contact strip
+import { open } from '../engine/core/server.mjs'; import fs from 'node:fs'; import { execFileSync } from 'node:child_process'; const [pg, out, size, ts] = process.argv.slice(2), [w, h] = size.split('x').map(Number), { page, close } = await open(pg, { w, h }), F = [];
+for (const t of ts.split(',')) { const s = Date.now(); await page.evaluate(t => window.renderAt(t), +t); F.push(`/tmp/_t${process.pid}_${F.length}.png`); await page.screenshot({ path: F.at(-1) }); } await close(); execFileSync('ffmpeg', ['-v', 'error', '-y', ...F.flatMap(f => ['-i', f]), ...(F.length > 1 ? ['-filter_complex', `hstack=${F.length}`] : []), out]); F.forEach(f => fs.unlinkSync(f));
