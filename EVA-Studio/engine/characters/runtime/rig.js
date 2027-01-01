@@ -3,7 +3,7 @@ import * as THREE from 'three';
 const V = a => new THREE.Vector3(...a), Q = () => new THREE.Quaternion(), E = new THREE.Euler();
 const basis = (d, s) => { const y = d.clone().normalize(), x = s.clone().addScaledVector(y, -s.dot(y)).normalize(), z = new THREE.Vector3().crossVectors(x, y); return Q().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)); };
 const lerpV = (a, b, k) => a.map((x, i) => x + (b[i] - x) * k);
-export const HANDS = { relax: [.25, .35, .4, .45, .5, .3], open: [.05, .05, .05, .08, .1, 0], fist: [.75, 1.5, 1.55, 1.6, 1.6, .5], point: [.7, .05, 1.45, 1.5, 1.55, .5], two: [1.0, .06, .1, 1.5, 1.55, .75], hold: [.45, .8, .85, .9, .95, 0], pinch: [.5, .75, .9, .9, .9, 0], grip: [.6, 1.15, 1.2, 1.25, 1.3, 0] };
+export const HANDS = { relax: [.25, .35, .4, .45, .5, .3], open: [.05, .05, .05, .08, .1, 0], fist: [.75, 1.5, 1.55, 1.6, 1.6, .5], point: [.7, .05, 1.45, 1.5, 1.55, .5], two: [-.6, .06, .1, 1.5, 1.55, 1.5], hold: [.45, .8, .85, .9, .95, 0], pinch: [.5, .75, .9, .9, .9, 0], grip: [.6, 1.15, 1.2, 1.25, 1.3, 0] };
 // body space: x outward from that arm's side, y up, z forward. u upper arm, f forearm, h hand direction, p palm normal
 export const ARMS = {
   rest: { u: [.20, -1, -.02], f: [.08, -1, .22], h: [.02, -1, .16], p: [-1, 0, .1], g: 'relax' }, hip: { u: [.72, -.72, -.22], f: [-.62, -.55, .5], h: [-.75, -.45, .2], p: [-.3, -.5, -.9], g: 'relax' },
