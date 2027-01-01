@@ -1,6 +1,6 @@
 ---
 name: psych-studio
-description: Produces a finished vertical Instagram Reel (1080x1920, 30 fps, length follows the voiceover) for the psychology channel from a script and an ElevenLabs voiceover, using the channel's own flat-vector cast (Patrick Jane, Mia, the Waiter, the Guard, the Suspect), navy lamp room, party, interview room and evidence wall, chapter graphics, word-synced captions and camera work. Use when the user runs /psych-studio, supplies a script or voiceover for the channel, or asks to add or change one of its characters, sets, props or animations.
+description: Produces a finished vertical Instagram Reel (1080x1920, 30 fps, length follows the voiceover) for the psychology channel from a script and an ElevenLabs voiceover, using the channel's own flat-vector cast (Patrick Jane, Mia, the Waiter, the Guard, the Suspect, plus a detective, manager, reporter and bystander), navy lamp room, party, interview room, evidence wall and office, chapter graphics, word-synced captions and camera work. Use when the user runs /psych-studio, supplies a script or voiceover for the channel, or asks to add or change one of its characters, sets, props or animations.
 ---
 
 # /psych-studio
@@ -12,10 +12,10 @@ Everything is drawn in code from the shared library in this folder. An episode o
 | `engine/` | maths, skeleton (`rig.js`), actor timeline, camera, compositor, player, renderer, `build.sh`, `bundle.js` |
 | `characters/` | one file per character, plus `_wardrobe.js` (skeleton measurements, garments) |
 | `animations/` | `clips.js` and `clips-acting.js`, the acting library |
-| `graphics/` | `detective.js`: story cards, lie detector, stamps, picture panels. `graphics.js`: headers, bubbles, stopwatch, eye-contact triangle, name tag, cards, call to action |
+| `graphics/` | `conversation.js`: mouth zip, clocks, gauge, padlock. `detective.js`: story cards, lie detector, stamps, picture panels. `graphics.js`: headers, bubbles, stopwatch, eye-contact triangle, name tag, cards, call to action |
 | `environments/` `props/` `effects/` `transitions/` | sets, held objects and symbols, light and grain, cuts |
 | `captions/` `audio/` `fonts/` | caption style; `export.py` (srt, vtt); `align.py`, `mix.py`, `sounds.py` (effects and score), `lipsync.js`; Nunito Black Italic |
-| `episodes/` | `ep01-likeability` (the finished 68.7 s Reel: **use it as the pattern for a new episode**), `ep02-lie-spotting` (72.4 s, interview room and evidence wall), `demo-001` and the `test-*` episodes that check the library |
+| `episodes/` | `ep01-likeability` (the finished 68.7 s Reel: **use it as the pattern for a new episode**), `ep02-lie-spotting` (72.4 s, interview room and evidence wall), `ep03-better-questions` (67.6 s, office, supporting cast), `demo-001` and the `test-*` episodes that check the library |
 | `renders/` | finished files |
 | `documentation/` | `reference-analysis.md` (what the look is), `library.md` (every clip, camera move, option), `repository-analysis.md`, `status.md` (what is and isn't built) |
 

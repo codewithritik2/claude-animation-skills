@@ -1,7 +1,8 @@
-# Status after Episode 02
+# Status after Episode 03
 
 ## Used in a finished video
-- All five characters, compared with Ash's two line-up sheets (`test-characters`, `test-library`).
+- Episode 03: detective, manager, bystander and reporter (from Ash's supporting-cast sheet, compared in `test-cast`), and the `office` set by night, by day and standing.
+- The first five characters, compared with Ash's two line-up sheets (`test-characters`, `test-library`).
 - `interview-room` and `evidence` (Episode 02), and `navy-room` plain and with the party dressing, `burst`, `board`.
 - Every graphic in `graphics/graphics.js` and `graphics/detective.js`; transitions whip, zoom, wipe, flash.
 - Word timing by speech recognition, corrected to measured voice onsets after each pause.
@@ -13,6 +14,7 @@
 - ElevenLabs timestamp import (`audio/voice.timestamps.json`): no such file was available yet.
 
 ## Limits
+- From the supporting-cast sheet, the civilian and the seven small crowd variations are not built.
 - Word starts inside a continuous phrase are accurate to about 0.08 s; after a pause they are measured to 0.01 s.
 - The characters face the viewer. They turn their heads, but there is no side or back view.
 - The mix was checked by measurement and by transcribing it again, not by listening.

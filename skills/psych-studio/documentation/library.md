@@ -60,3 +60,13 @@ whoosh, whip, soft_whoosh, pop, tick, click, ding, sparkle, thud, heartbeat, ris
 **Graphics**: card / detail (story cards: frontDoor, backDoor, tv, bed, clock, car, unknown), polygraph `{stop, calm}`, stamp, panel + inset (an actor inside a picture frame), wave (voice line), string (red thread), arrow.
 
 **Prop**: magnifier. **Sounds**: scribble, stamp, rewind, tumble.
+
+## Added in Episode 03
+
+**Cast** (`characters/supporting.js`): `detective` (CHR-006), `manager` (CHR-007), `bystander` (CHR-008), `reporter` (CHR-009, give her the `mic` prop). `draw.hairBack` lets a character have long hair behind the shoulders.
+
+**Set**: `office`: night by default, `envOpts.day` for working hours. Seated by default (`y: SEAT_Y`, `onTable(c, S)`); `table: false` gives a standing set with a floor and a door on the right, `doorOpen: t => 0..1`.
+
+**Graphics** (`graphics/conversation.js`): zipper `{open: 0..1}` (scene coordinates, on `anchors().mouth`), bigClock `{h, m, label, sweep, alarm}`, gauge `{k}`, answerMachine `{tickets}`, mark (question or exclamation mark in any ink), padlock `{open}`, talk (speech bubble with several lines). Card icons: coffee, cake, meeting, leave, secret, truth, oops.
+
+**Clips**: shh (with the `shush` prop), gasp (with `palm` on both hands), cupEar, bored.

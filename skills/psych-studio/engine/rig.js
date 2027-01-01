@@ -72,6 +72,7 @@ function drawRig(ctx, C, p, o = {}) {
   }
   const inFront = k => { const b = Math.abs(p['sh' + k] + p['el' + k]); return B.handsInFront || b > .42 || p['ik' + k] > .1 || (p.stride > .3 && (k === 'L') === (p.turn < 0)); };
   if (D.pelvis) part('clothing', () => torso(() => D.pelvis(ctx, C, p)));
+  if (D.hairBack) part('hair', () => head(() => D.hairBack(ctx, C, p)));          // long hair falls behind the shoulders
   part('upperArms', () => { for (const k of 'LR') { const A = J['arm' + k]; limb(A.S, A.E, B.armR, B.elbowR, K.sleeve[side(A.s)]); } });
   for (const k of 'LR') if (!inFront(k)) foreArm(k);        // a hanging arm sits behind the waistcoat edge, as drawn in the reference
   part('neck', () => { const h = J.head, n = J.neck, a = Math.atan2(h[0] - n[0], n[1] - h[1]); inFrame(n, a, () => twoToneSplit(ctx, () => { ctx.beginPath(); ctx.rect(-B.neckR, -90, 2 * B.neckR, 110); }, K.neck || K.skin, 0)); });
