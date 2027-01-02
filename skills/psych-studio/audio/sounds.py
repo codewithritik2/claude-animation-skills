@@ -38,6 +38,7 @@ SFX = {
     "scribble": lambda: layer(.9, *[(i * .05, band(noise(.05), 2200, 7000) * np.exp(-T(.05) * 60) * (.4 + .6 * abs(np.sin(i * 1.9)))) for i in range(17)]), "stamp": lambda: layer(.4, (0, sweep(150, 48, .3, 15)), (0, band(noise(.08), 500, 3600) * np.exp(-T(.08) * 55) * .8)),
     "rewind": lambda: layer(.8, (0, sweep(300, 1500, .7, 1.2, 1) * .35 * (.6 + .4 * np.sign(np.sin(2 * np.pi * 21 * T(.7))))), (0, whoosh(.7) * .5)), "tumble": lambda: layer(1.1, *[(q, band(noise(.1), 700, 4200) * np.exp(-T(.1) * 45) * a) for q, a in ((0, 1), (.09, .7), (.2, .9), (.33, .6), (.47, .5), (.66, .3))], (.02, sweep(420, 110, .7, 4, 1) * .4)),
     "fill": lambda: low(noise(.5), 900) * np.sin(np.pi * T(.5) / .5) * .5 + sweep(260, 780, .5, 1.5, 1) * .35, "key": lambda: layer(.09, (0, band(noise(.05), 1700, 7000) * np.exp(-T(.05) * 130)), (.005, tone(210, .06, 70) * .7)), "engine": engine, "shutter": lambda: layer(.3, (0, click(2100)), (.02, band(noise(.05), 1400, 8000) * np.exp(-T(.05) * 90)), (.09, click(1500) * .7), (.1, band(noise(.07), 900, 5000) * np.exp(-T(.07) * 70) * .7)),
+    "chirp": lambda: layer(.6, *[(at, sweep(a, b, .09, 16, 1) * np.sin(np.pi * T(.09) / .09) * .8) for at, a, b in ((0, 2700, 4100), (.11, 3900, 2900), (.21, 2800, 4300), (.33, 4100, 3100))]), "flutter": lambda: layer(.8, *[(i * .07, low(whoosh(.07), 1800) * (1 - i * .07)) for i in range(10)]),
     "send": lambda: layer(.6, (0, whoosh(.3) * .8), (.1, sweep(500, 1300, .2, 9) * .5)),
 }
 def score(dur, sections, bpm=104):

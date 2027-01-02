@@ -78,3 +78,11 @@ whoosh, whip, soft_whoosh, pop, tick, click, ding, sparkle, thud, heartbeat, ris
 **Props and graphics**: `drawSedan(c, o)` (the red car with the star sticker, origin on the ground), `streetPicture(c, t, {z, fx, fy})` (the whole street, small), `g.photo {w, flip: 0..1, glow, label}` (instant photo with a back). Card icons: home, key, sedan, gym, work.
 
 **Clip**: ahem (fist to the mouth). **Sounds**: engine, shutter.
+
+## Added in Episode 05
+
+**Sets** (`environments/cities.js`, redrawn from Ash's pictures): `london`, `paris`, `newyork` at dusk with moving bus, boat, ferry, clock, lights and water; actors stand on a quay at `y: 1650` to `1690` (`envOpts.quay: false` removes it). `dawn-cafe`: booth, arched window, hanging lamps; seated at `y: SEAT_Y`; `envOpts: {onTable, behind, sill, night: t => 0..1, sun: t => 0..1}`. `behind` draws people between the wall and the booth.
+
+**Props and graphics** (`graphics/canary.js`): `g.envelope` / `g.env {seal: london | paris | newyork | lock, sealAt}`, `g.seal`, `g.suitcase {open, inside}`, `g.canary {fly, flap, sing, awake}`, `g.cup`, `g.cage {door}`, `g.safe {door, dial}`, `g.portrait` (an actor in a round frame), `g.letter` (same text, one different word). Hand props: `rosecup`, `suitcase`.
+
+**Sounds**: chirp, flutter. Everything is shown in `episodes/test-canary`.
