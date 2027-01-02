@@ -15,7 +15,7 @@ Everything is drawn in code from the shared library in this folder. An episode o
 | `graphics/` | `conversation.js`: mouth zip, clocks, gauge, padlock. `detective.js`: story cards, lie detector, stamps, picture panels. `graphics.js`: headers, bubbles, stopwatch, eye-contact triangle, name tag, cards, call to action |
 | `environments/` `props/` `effects/` `transitions/` | sets, held objects and symbols, light and grain, cuts |
 | `captions/` `audio/` `fonts/` | caption style; `export.py` (srt, vtt); `align.py`, `mix.py`, `sounds.py` (effects and score), `lipsync.js`; Nunito Black Italic |
-| `episodes/` | `ep01-likeability` (the finished 68.7 s Reel: **use it as the pattern for a new episode**), `ep02-lie-spotting` (72.4 s, interview room and evidence wall), `ep03-better-questions` (67.6 s, office, supporting cast), `demo-001` and the `test-*` episodes that check the library |
+| `episodes/` | `ep01-likeability` (the finished 68.7 s Reel: **use it as the pattern for a new episode**), `ep02-lie-spotting` (72.4 s, interview room and evidence wall), `ep03-better-questions` (67.6 s, office, supporting cast), `ep04-hidden-knowledge` (78.9 s, cafe, restaurant street, red car), `demo-001` and the `test-*` episodes that check the library |
 | `renders/` | finished files |
 | `documentation/` | `reference-analysis.md` (what the look is), `library.md` (every clip, camera move, option), `repository-analysis.md`, `status.md` (what is and isn't built) |
 

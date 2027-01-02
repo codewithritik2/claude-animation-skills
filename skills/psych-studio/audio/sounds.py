@@ -23,6 +23,7 @@ def buzz(): t = T(.34); return low(signal.square(2 * np.pi * 116 * t) + .7 * sig
 def riser(d): t = T(d); return band(noise(d), 500, 5000) * (t / d) ** 2.4 * .6 + np.sin(2 * np.pi * np.cumsum(180 * 2 ** (t / d * 2.2)) / SR) * (t / d) ** 2 * .3
 def shimmer(): return layer(1.3, *[(i * .05, bell(m, .8, 7) * (.5 + .1 * (i % 3))) for i, m in enumerate((84, 88, 91, 95, 96, 100))])
 arp = lambda ms, g, k=5, d=1.3: layer(d, *[(i * g, bell(m, d - i * g, k)) for i, m in enumerate(ms)])
+def engine(): t = T(1.3); f = 62 + 46 * np.clip(1 - t / 1.1, 0, 1); return (low(signal.sawtooth(2 * np.pi * np.cumsum(f) / SR), 420) * .8 + low(noise(1.3), 700) * .5) * np.minimum(1, t / .2) * np.clip((1.3 - t) / .5, 0, 1) ** 1.4   # a car rolls up and stops
 SFX = {
     "whoosh": whoosh, "whip": lambda: whoosh(.24), "soft_whoosh": lambda: low(whoosh(.55), 2200), "sweep": lambda: whoosh(.6) + .25 * np.pad(sweep(180, 620, .5, 5), (0, int(.6 * SR) - int(.5 * SR))),
     "pop": lambda: plop(420, 980), "pop2": lambda: plop(560, 1300, .1), "pop3": lambda: plop(330, 760, .15), "bubble": lambda: layer(.24, (0, plop(300, 700)), (.055, plop(480, 1150, .1) * .6)), "heartpop": lambda: layer(.5, (0, plop(380, 900)), (.03, bell(88, .4, 9) * .35)),
@@ -36,7 +37,8 @@ SFX = {
     "clink": lambda: layer(.6, (0, tone(3300, .5, 13, (1, .5))), (.07, tone(3900, .5, 15, (1, .5)) * .6)), "bulb": lambda: layer(1, (0, click(1900)), (.03, bell(91, .9, 6) * .8)), "steps": lambda: layer(1, *[(i * .27, low(noise(.09), 420) * np.exp(-T(.09) * 50)) for i in range(4)]),
     "scribble": lambda: layer(.9, *[(i * .05, band(noise(.05), 2200, 7000) * np.exp(-T(.05) * 60) * (.4 + .6 * abs(np.sin(i * 1.9)))) for i in range(17)]), "stamp": lambda: layer(.4, (0, sweep(150, 48, .3, 15)), (0, band(noise(.08), 500, 3600) * np.exp(-T(.08) * 55) * .8)),
     "rewind": lambda: layer(.8, (0, sweep(300, 1500, .7, 1.2, 1) * .35 * (.6 + .4 * np.sign(np.sin(2 * np.pi * 21 * T(.7))))), (0, whoosh(.7) * .5)), "tumble": lambda: layer(1.1, *[(q, band(noise(.1), 700, 4200) * np.exp(-T(.1) * 45) * a) for q, a in ((0, 1), (.09, .7), (.2, .9), (.33, .6), (.47, .5), (.66, .3))], (.02, sweep(420, 110, .7, 4, 1) * .4)),
-    "fill": lambda: low(noise(.5), 900) * np.sin(np.pi * T(.5) / .5) * .5 + sweep(260, 780, .5, 1.5, 1) * .35, "key": lambda: layer(.09, (0, band(noise(.05), 1700, 7000) * np.exp(-T(.05) * 130)), (.005, tone(210, .06, 70) * .7)), "send": lambda: layer(.6, (0, whoosh(.3) * .8), (.1, sweep(500, 1300, .2, 9) * .5)),
+    "fill": lambda: low(noise(.5), 900) * np.sin(np.pi * T(.5) / .5) * .5 + sweep(260, 780, .5, 1.5, 1) * .35, "key": lambda: layer(.09, (0, band(noise(.05), 1700, 7000) * np.exp(-T(.05) * 130)), (.005, tone(210, .06, 70) * .7)), "engine": engine, "shutter": lambda: layer(.3, (0, click(2100)), (.02, band(noise(.05), 1400, 8000) * np.exp(-T(.05) * 90)), (.09, click(1500) * .7), (.1, band(noise(.07), 900, 5000) * np.exp(-T(.07) * 70) * .7)),
+    "send": lambda: layer(.6, (0, whoosh(.3) * .8), (.1, sweep(500, 1300, .2, 9) * .5)),
 }
 def score(dur, sections, bpm=104):
     """Playful, slightly secretive underscore: pizzicato bass, marimba figure, finger snaps. `sections` = [[time, mood], ...]

@@ -70,3 +70,11 @@ whoosh, whip, soft_whoosh, pop, tick, click, ding, sparkle, thud, heartbeat, ris
 **Graphics** (`graphics/conversation.js`): zipper `{open: 0..1}` (scene coordinates, on `anchors().mouth`), bigClock `{h, m, label, sweep, alarm}`, gauge `{k}`, answerMachine `{tickets}`, mark (question or exclamation mark in any ink), padlock `{open}`, talk (speech bubble with several lines). Card icons: coffee, cake, meeting, leave, secret, truth, oops.
 
 **Clips**: shh (with the `shush` prop), gasp (with `palm` on both hands), cupEar, bored.
+
+## Added in Episode 04
+
+**Sets** (`environments/ristorante.js`, traced from Ash's pictures): `ristorante`, the night street; `envOpts: {car: t => ({x, spin, lights, brake, star}), carBehind: true, warm}`. Actors stand in the road at `y: 1500` to `1660`. `cafe`: a daytime coffee shop, seated at `y: SEAT_Y`, `onTable(c, S)`.
+
+**Props and graphics**: `drawSedan(c, o)` (the red car with the star sticker, origin on the ground), `streetPicture(c, t, {z, fx, fy})` (the whole street, small), `g.photo {w, flip: 0..1, glow, label}` (instant photo with a back). Card icons: home, key, sedan, gym, work.
+
+**Clip**: ahem (fist to the mouth). **Sounds**: engine, shutter.
